@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand Horizon Shopping Mall — Enterprise Network Presentation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Grand Horizon Shopping Mall — Enterprise Network</h1>
+      <p>Computer Networks Project Presentation | 29 Active Devices | 5 VLANs | OSPF Area 0 | 2 Extended ACLs</p>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Presentation Sections">
+      <button class="tab-btn active" data-tab="topology" role="tab">1. Topology &amp; Inspector</button>
+      <button class="tab-btn" data-tab="addressing" role="tab">2. IP &amp; VLAN Plan</button>
+      <button class="tab-btn" data-tab="services" role="tab">3. Routing, Services &amp; CLI</button>
+      <button class="tab-btn" data-tab="simulator" role="tab">4. Live Packet &amp; ACL Demo</button>
+      <button class="tab-btn" data-tab="verification" role="tab">5. Requirements &amp; Tests</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="kpi-strip" aria-label="Project Hardware Summary">
+      <div class="kpi"><div class="kpi-val">29</div><div class="kpi-lbl">Total Active Devices</div></div>
+      <div class="kpi"><div class="kpi-val">2</div><div class="kpi-lbl">Cisco 1941 Routers</div></div>
+      <div class="kpi"><div class="kpi-val">4</div><div class="kpi-lbl">Cisco 2960 Switches</div></div>
+      <div class="kpi"><div class="kpi-val">2</div><div class="kpi-lbl">Servers (HTTP &amp; DNS)</div></div>
+      <div class="kpi"><div class="kpi-val">1</div><div class="kpi-lbl">Guest Wi-Fi AP (50)</div></div>
+      <div class="kpi"><div class="kpi-val">20</div><div class="kpi-lbl">17 PCs + 3 Laptops</div></div>
+      <div class="kpi"><div class="kpi-val">5 VLANs</div><div class="kpi-lbl">10, 20, 30, 40, 50</div></div>
+      <div class="kpi"><div class="kpi-val">OSPF + 2 ACLs</div><div class="kpi-lbl">Area 0 &amp; Firewall Rules</div></div>
+    </section>
+
+    <!-- TAB 1: TOPOLOGY & DEVICE INSPECTOR -->
+    <section id="tab-topology" class="panel active">
+      <div class="topo-layout">
+        <div class="card">
+          <div class="card-title">
+            <span>Interactive Logical Topology (GrandHorizon_ShoppingMall.pkt)</span>
+            <span class="badge badge-vlan">Click any device to inspect ports &amp; config</span>
+          </div>
+          <div class="svg-wrap" id="svgContainer"></div>
+          <div class="legend">
+            <span class="legend-item"><span class="line-sample"></span> Copper Straight-Through (Router–Switch / Switch–Host)</span>
+            <span class="legend-item"><span class="line-sample cross"></span> Copper Cross-Over (Router–Router / Switch–Switch)</span>
+            <span class="legend-item"><span class="line-sample wifi"></span> Wireless 802.11n (SSID: GrandHorizon-Guest)</span>
+          </div>
+        </div>
+
+        <aside class="card" id="deviceInspector">
+          <div class="card-title">Device Inspector</div>
+          <p class="card-sub">Select a node on the topology map to view its exact role, IP addressing, cabling, and IOS configuration.</p>
+          <div id="inspectorBody"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: IP & VLAN PLAN -->
+    <section id="tab-addressing" class="panel">
+      <div class="card">
+        <div class="card-title">VLSM Subnetting &amp; VLAN Allocation (10.0.0.0/8 Private Scheme)</div>
+        <p class="card-sub">The third octet directly matches the VLAN ID (10, 20, 30, 40, 50) for quick viva lookup and zero wasted host space.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Department</th>
+                <th>VLAN</th>
+                <th>Subnet / CIDR</th>
+                <th>Subnet Mask</th>
+                <th>OSPF Wildcard</th>
+                <th>Usable Hosts</th>
+                <th>Gateway</th>
+                <th>Usable Range</th>
+                <th>Router Interface</th>
+              </tr>
+            </thead>
+            <tbody id="subnetTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Complete 29-Device Addressing &amp; Connection Directory</div>
+        <div class="toolbar">
+          <div class="filter-group" id="zoneFilters">
+            <button class="pill-btn active" data-zone="all">All (29)</button>
+            <button class="pill-btn" data-zone="backbone">Routers (2)</button>
+            <button class="pill-btn" data-zone="admin">Admin VLAN 10 (6)</button>
+            <button class="pill-btn" data-zone="it">IT &amp; Servers VLAN 20 (8)</button>
+            <button class="pill-btn" data-zone="retail">Retail VLAN 30 (5)</button>
+            <button class="pill-btn" data-zone="food">Food VLAN 40 (4)</button>
+            <button class="pill-btn" data-zone="guest">Guest Wi-Fi VLAN 50 (4)</button>
+          </div>
+          <input type="search" id="deviceSearch" class="search-input" placeholder="Search device, IP, or port..." />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Device Name</th>
+                <th>Type (Model)</th>
+                <th>VLAN</th>
+                <th>IP / Mode</th>
+                <th>Gateway</th>
+                <th>Exact Port Connections</th>
+              </tr>
+            </thead>
+            <tbody id="deviceTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ROUTING, SERVICES & CLI -->
+    <section id="tab-services" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Router DHCP Pools (Automated Addressing)</div>
+          <p class="card-sub">Configured directly on R1 and R2 so every PC and Guest Laptop leases an IP, mask, gateway, and DNS (10.10.20.11).</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Router</th>
+                  <th>Pool Name</th>
+                  <th>Network</th>
+                  <th>Excluded Static IPs</th>
+                </tr>
+              </thead>
+              <tbody id="dhcpTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">DNS Records &amp; Mall HTTP Portal Preview</div>
+          <p class="card-sub">Dedicated static servers in VLAN 20: Web Server (10.10.20.10) &amp; DNS Server (10.10.20.11).</p>
+          <div class="table-wrap" style="margin-bottom: 12px;">
+            <table>
+              <thead>
+                <tr><th>Domain Name (A-Record)</th><th>Resolved IP</th><th>Role</th></tr>
+              </thead>
+              <tbody id="dnsTableBody"></tbody>
+            </table>
+          </div>
+          <div class="portal-preview">
+            <div class="portal-bar">http://www.grandhorizonmall.local</div>
+            <div class="portal-body">
+              <h2>WELCOME TO GRAND HORIZON SHOPPING MALL</h2>
+              <p style="font-size:0.84rem;color:#374151;">Official Mall Intranet Portal (Served by MALL-WEB-SRV @ 10.10.20.10)</p>
+              <ul>
+                <li>Administration Wing: 10.10.10.0/26 (VLAN 10)</li>
+                <li>IT &amp; Server Room: 10.10.20.0/26 (VLAN 20)</li>
+                <li>Retail Shops Wing: 10.10.30.0/26 (VLAN 30)</li>
+                <li>Food Court Wing: 10.10.40.0/26 (VLAN 40)</li>
+                <li>Guest Wi-Fi: 10.10.50.0/25 (VLAN 50)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" id="aclCardsContainer"></div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Cisco IOS Running Configuration Viewer (Password: admin)</span>
+          <button class="btn-sm" id="copyCliBtn" type="button">Copy Config</button>
+        </div>
+        <div class="filter-group" id="cliSelector" style="margin-bottom: 10px;">
+          <button class="pill-btn active" data-cli="R1-MALL-OFFICE">R1-MALL-OFFICE</button>
+          <button class="pill-btn" data-cli="R2-MALL-FLOOR">R2-MALL-FLOOR</button>
+          <button class="pill-btn" data-cli="SW1-ADMIN">SW1-ADMIN</button>
+          <button class="pill-btn" data-cli="SW2-IT-SERVERS">SW2-IT-SERVERS</button>
+          <button class="pill-btn" data-cli="SW3-RETAIL">SW3-RETAIL</button>
+          <button class="pill-btn" data-cli="SW4-FOOD-WIFI">SW4-FOOD-WIFI</button>
+        </div>
+        <pre class="cli-box" id="cliViewer"></pre>
+      </div>
+    </section>
+
+    <!-- TAB 4: LIVE PACKET & ACL DEMO -->
+    <section id="tab-simulator" class="panel">
+      <div class="card">
+        <div class="card-title">Interactive Inter-VLAN, OSPF &amp; Extended ACL Policy Simulator</div>
+        <p class="card-sub">
+          Evaluates traffic using the exact subinterfaces, OSPF Area 0 routes, GUEST_WIFI_ISOLATE (R2 G0/0.50 in), and PROTECT_ADMIN (R1 G0/0.10 out) configured in GrandHorizon_ShoppingMall.pkt.
+        </p>
+
+        <div class="filter-group" id="simPresets" style="margin-bottom: 12px;">
+          <button class="pill-btn" data-src="IT-PC1" data-dst="SHOP-PC1" data-proto="ICMP">IT &rarr; Retail (OSPF)</button>
+          <button class="pill-btn" data-src="GUEST-LAPTOP-1" data-dst="MALL-WEB-SRV" data-proto="HTTP">Guest &rarr; Web Portal</button>
+          <button class="pill-btn" data-src="GUEST-LAPTOP-1" data-dst="MALL-DNS-SRV" data-proto="DNS">Guest &rarr; DNS Server</button>
+          <button class="pill-btn" data-src="GUEST-LAPTOP-1" data-dst="SHOP-PC1" data-proto="ICMP">Guest &rarr; Shop PC (Blocked)</button>
+          <button class="pill-btn" data-src="SHOP-PC1" data-dst="ADMIN-PC1" data-proto="ICMP">Retail &rarr; Admin (Blocked)</button>
+          <button class="pill-btn" data-src="IT-PC1" data-dst="ADMIN-PC1" data-proto="ICMP">IT &rarr; Admin (Allowed)</button>
+          <button class="pill-btn" data-src="ADMIN-PC1" data-dst="SHOP-PC1" data-proto="ICMP">Admin &rarr; Retail (Reply Allowed)</button>
+        </div>
+
+        <div class="sim-controls">
+          <div class="field">
+            <label for="simSrc">Source Device</label>
+            <select id="simSrc"></select>
+          </div>
+          <div class="field">
+            <label for="simDst">Destination Device</label>
+            <select id="simDst"></select>
+          </div>
+          <div class="field">
+            <label for="simProto">Traffic / Protocol</label>
+            <select id="simProto">
+              <option value="ICMP">ICMP Ping (Echo Request / Reply)</option>
+              <option value="HTTP">HTTP Web Traffic (TCP Port 80)</option>
+              <option value="DNS">DNS Lookup Query (UDP Port 53)</option>
+            </select>
+          </div>
+          <div>
+            <button id="runSimBtn" class="primary-btn" type="button">Run Packet Simulation</button>
+          </div>
+        </div>
+
+        <div id="simOutput"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: REQUIREMENTS & VERIFICATION -->
+    <section id="tab-verification" class="panel">
+      <div class="card">
+        <div class="card-title">Course Project Compliance Matrix (CN_Project.pdf Minimums)</div>
+        <p class="card-sub">Designed cleanly to satisfy every structural, routing, service, and security threshold without bloat.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Project Requirement</th>
+                <th>Minimum Required</th>
+                <th>Our Mall</th>
+                <th>Exact Implementation in GrandHorizon_ShoppingMall.pkt</th>
+              </tr>
+            </thead>
+            <tbody id="complianceTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Mandatory End-to-End Verification Results (8 / 8 Passed in PT 9.0.1)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Test ID</th>
+                <th>Verification Scenario</th>
+                <th>Protocol / Check</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="testsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Grand Horizon Shopping Mall Network | Computer Networks Semester Project | Data synchronized with GrandHorizon_ShoppingMall.pkt
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

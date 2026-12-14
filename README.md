@@ -7,6 +7,7 @@ A clean, standards-compliant enterprise shopping mall network designed and imple
 - [GrandHorizon_ShoppingMall.pkt](GrandHorizon_ShoppingMall.pkt) — Complete Cisco Packet Tracer 9.0.1 network simulation file (`29` active devices, `25` wired cables + `3` wireless links).
 - [GrandHorizon_ShoppingMall_Presentation.pptx](GrandHorizon_ShoppingMall_Presentation.pptx) — Concise project presentation slides covering topology, VLSM addressing, VLANs, OSPF routing, services, ACL security, and testing.
 - [GrandHorizon_ShoppingMall_Report.docx](GrandHorizon_ShoppingMall_Report.docx) — Complete project documentation report with design requirements, topology, IP addressing, configurations, security rules, and verification results.
+- [webapp/index.html](webapp/index.html) — Interactive offline presentation web app displaying the 29-device SVG topology, device inspector, VLSM/VLAN plan, IOS CLI configs, live ACL packet simulator, and compliance verification.
 
 ## Network Architecture & Addressing
 
